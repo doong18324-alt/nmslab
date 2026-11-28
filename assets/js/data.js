@@ -681,10 +681,10 @@ const PROJECTS = {
   ],
   services: [
     {
-      title: { en: "Development of Service Quality Indicators for Home-visit Tailored Exercise in Gwangju Integrated Care", ko: "광주다움 통합돌봄 방문맞춤운동 서비스 품질평가지표 개발", ja: "光州型統合ケア訪問個別運動サービスの品質評価指標の開発" },
+      title: { en: "Development of Service Quality Indicators and an Evaluation and Consulting Operation Plan for Home-visit Tailored Exercise in Gwangju Integrated Care", ko: "광주다움 통합돌봄 방문맞춤운동 서비스 품질평가지표 개발 및 평가·컨설팅 운영방안 마련", ja: "光州型統合ケア訪問個別運動サービスの品質評価指標開発および評価・コンサルティング運営方針の策定" },
       client: { en: "Gwangju Social Service Institute", ko: "광주사회서비스원", ja: "光州社会サービス院" },
       kind: { en: "Research contract", ko: "연구용역", ja: "研究委託" },
-      role: "pi", period: "2026.11 –", ongoing: true,
+      role: "pi", amount: 10000000, period: "2026.11 – 2026.12", ongoing: true,
       scope: [
         { en: "Quality indicators across structure, process and outcome, with an evaluation and consulting operation plan", ko: "구조·과정·결과 영역의 품질평가지표와 평가·컨설팅 운영방안", ja: "構造・過程・結果領域の品質評価指標と評価・コンサルティング運営方針" },
         { en: "Pre/post assessment and per-session monitoring tools, with a path to a short form", ko: "사전·사후 평가와 회기별 모니터링 도구, 단축형 개발 기반", ja: "事前・事後評価と訪問ごとのモニタリング、短縮版開発の基盤" },

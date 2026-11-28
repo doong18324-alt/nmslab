@@ -142,6 +142,7 @@
     "viewproject": { en: "View project", ko: "과제 보기", ja: "課題を見る" },
     "readarticle": { en: "Read article", ko: "기사 보기", ja: "記事を読む" },
     "allnews": { en: "All news", ko: "전체 소식", ja: "すべてのニュース" },
+    "research.vnote": { en: "Panels are illustrative displays generated from simple models, not measured data.", ko: "각 패널은 단순 모델로 생성한 예시 화면이며 실제 측정 자료가 아닙니다.", ja: "各パネルは単純なモデルで生成した例示表示であり、実測データではありません。" },
     "research.key": { en: "Key studies", ko: "주요 연구", ja: "主な研究" },
 
     /* PI */

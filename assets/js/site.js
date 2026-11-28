@@ -83,11 +83,15 @@
     },
     areas(el) {
       el.innerHTML = RESEARCH.map((r, i) => `
-        <section class="area" id="${r.id}">
-          <div class="area-num"><b>0${i + 1}</b><span>${esc(r.tag)}</span></div>
-          <div><h2 class="title">${esc(r.title)}</h2><p class="desc">${esc(T(r.text))}</p>
-            <h3>${UI("research.key")}</h3><ul class="studies">${r.studies.map((s) => `<li><a href="${esc(s.doi)}" target="_blank" rel="noopener">${esc(s.title)}</a><span>${esc(s.journal)}, ${s.year}</span></li>`).join("")}</ul></div>
+        <section class="area${i % 2 ? " flip" : ""}" id="${r.id}">
+          <div class="area-txt">
+            <p class="area-tag">${esc(r.tag)}</p>
+            <h2 class="title">${esc(r.title)}</h2><p class="desc">${esc(T(r.text))}</p>
+            <h3>${UI("research.key")}</h3><ul class="studies">${r.studies.map((s) => `<li><a href="${esc(s.doi)}" target="_blank" rel="noopener">${esc(s.title)}</a><span>${esc(s.journal)}, ${s.year}</span></li>`).join("")}</ul>
+          </div>
+          <figure class="viz" data-viz="${r.id}"><figcaption></figcaption></figure>
         </section>`).join("");
+      if (window.mountViz) mountViz();
     },
     projects(el) {
       const won = (n) => "₩" + n.toLocaleString("en-US");

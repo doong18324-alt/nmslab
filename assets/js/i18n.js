@@ -143,6 +143,12 @@
     "readarticle": { en: "Read article", ko: "기사 보기", ja: "記事を読む" },
     "allnews": { en: "All news", ko: "전체 소식", ja: "すべてのニュース" },
     "research.vnote": { en: "Panels are illustrative displays generated from simple models, not measured data.", ko: "각 패널은 단순 모델로 생성한 예시 화면이며 실제 측정 자료가 아닙니다.", ja: "各パネルは単純なモデルで生成した例示表示であり、実測データではありません。" },
+    "pi.tools": { en: "Built by the lab.", ko: "직접 개발한 도구.", ja: "研究室が開発したツール。" },
+    "pi.toolsSub": { en: "Apps and platforms developed by the PI to take measurement out of the lab and into clinics, communities and classrooms.", ko: "측정을 실험실 밖의 임상, 지역사회, 교실로 옮기기 위해 연구책임자가 직접 개발한 앱과 플랫폼입니다.", ja: "計測を研究室の外の臨床、地域、教室へ広げるために研究責任者が開発したアプリとプラットフォームです。" },
+    "tool.live": { en: "Live", ko: "운영 중", ja: "運用中" },
+    "tool.validated": { en: "Validated", ko: "검증 완료", ja: "検証済み" },
+    "tool.prototype": { en: "Prototype", ko: "시제품", ja: "試作" },
+    "tool.dev": { en: "In development", ko: "개발 중", ja: "開発中" },
     "research.key": { en: "Key studies", ko: "주요 연구", ja: "主な研究" },
 
     /* PI */

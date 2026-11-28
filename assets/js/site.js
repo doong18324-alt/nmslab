@@ -93,6 +93,14 @@
         </section>`).join("");
       if (window.mountViz) mountViz();
     },
+    tools(el) {
+      el.innerHTML = TOOLS.map((x) => `
+        <article class="tool rv">
+          <div class="tool-top"><span class="tool-kind">${esc(x.kind)}</span><span class="tool-st st-${x.status}">${UI("tool." + x.status)}</span></div>
+          <h3>${esc(x.name)}</h3><p>${esc(T(x.text))}</p>
+          ${x.link ? more(x.link, UI("visit"), true) : ""}
+        </article>`).join("");
+    },
     projects(el) {
       const won = (n) => "₩" + n.toLocaleString("en-US");
       const big = (n) => n >= 1e8 ? "₩" + (n / 1e8).toFixed(n % 1e8 ? 2 : 0).replace(/\.?0+$/, "") + "억" : "₩" + (n / 1e4).toLocaleString("en-US") + "만";

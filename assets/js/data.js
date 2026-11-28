@@ -734,3 +734,29 @@ const PROJECTS = {
     }
   ]
 };
+
+/* Tools developed by the PI. status: live | validated | prototype | dev */
+const TOOLS = [
+  { name: "GaitStep", kind: "iOS", status: "validated",
+    text: { en: "Markerless smartphone gait analysis: walk test capture, composite score, joint ROM curves and PDF/CSV reports. Calibrated against OptoGait in concurrent recordings of 17 adults, with Korean normative values.", ko: "마커 없는 스마트폰 보행분석 앱. 보행 검사 촬영, 종합 점수, 관절가동범위 그래프, PDF·CSV 보고서를 제공합니다. 성인 17명 OptoGait 동시 측정으로 보정했고 한국인 규준값을 적용했습니다.", ja: "マーカーレスのスマートフォン歩行分析アプリ。歩行テスト撮影、総合スコア、関節可動域グラフ、PDF・CSVレポートを提供します。成人17名のOptoGait同時計測で較正し、韓国人の基準値を適用しています。" } },
+  { name: "GaitAnalyzer", kind: "iOS · ARKit LiDAR", status: "prototype",
+    text: { en: "3D body tracking with LiDAR for gait events, step time and double support, the first version of the lab's gait pipeline.", ko: "LiDAR 기반 3D 신체 추적으로 보행 이벤트, 걸음 시간, 양하지 지지기를 측정하는 연구실 보행분석의 첫 버전입니다.", ja: "LiDARによる3D身体追跡で歩行イベント、歩行時間、両脚支持期を計測する、研究室の歩行分析の最初のバージョンです。" } },
+  { name: "BodyAlignmentAnalyzer", kind: "iOS · ARKit", status: "prototype",
+    text: { en: "Static posture and body alignment analysis from the front, side and back views.", ko: "정면·측면·후면에서 정적 자세와 신체 정렬을 분석합니다.", ja: "正面・側面・背面から静的姿勢と身体アライメントを分析します。" } },
+  { name: "rPPG Vitals", kind: "iOS", status: "prototype",
+    text: { en: "Camera-based remote photoplethysmography for heart rate, HRV and a stress index from the forehead and cheeks in 30 seconds.", ko: "카메라 원격 광용적맥파(rPPG)로 이마와 볼에서 30초 동안 심박수, HRV, 스트레스 지수를 측정합니다.", ja: "カメラによる遠隔光電容積脈波(rPPG)で、額と頬から30秒間で心拍数、HRV、ストレス指数を計測します。" } },
+  { name: "BalloonExercise", kind: "iOS · pose", status: "prototype",
+    text: { en: "Pose-tracked band and squat exercise with balloon-pop feedback on every repetition, built to keep older adults moving.", ko: "자세 추적으로 밴드 운동과 스쿼트를 따라 하고, 반복할 때마다 풍선이 터지는 피드백으로 노인의 운동 동기를 높입니다.", ja: "姿勢追跡でバンド運動とスクワットを行い、反復ごとに風船が割れるフィードバックで高齢者の運動意欲を高めます。" } },
+  { name: "Taekwondo Motion", kind: "MediaPipe", status: "prototype",
+    text: { en: "Key-pose extraction from taekwondo video for motion assessment.", ko: "태권도 영상에서 핵심 자세를 추출해 동작을 평가합니다.", ja: "テコンドー映像からキーポーズを抽出して動作を評価します。" } },
+  { name: "Home-visit Exercise Assessment", kind: "Web platform", status: "live",
+    text: { en: "Assessment, per-session monitoring and dashboards for home-visit tailored exercise in Gwangju integrated care, with camera-based gait speed.", ko: "광주다움 통합돌봄 방문맞춤운동의 평가, 회기별 모니터링, 대시보드를 제공하며 카메라로 보행속도를 측정합니다.", ja: "光州型統合ケアの訪問個別運動の評価、訪問ごとのモニタリング、ダッシュボードを提供し、カメラで歩行速度を計測します。" } },
+  { name: "GHU Vital", kind: "Web platform", status: "prototype",
+    text: { en: "University AI platform with several language models in one place, role-based apps for students, faculty and staff, and an app market.", ko: "여러 AI 모델을 한곳에서 쓰는 대학 AI 플랫폼으로, 학생·교수·직원 역할별 앱과 앱마켓을 갖췄습니다.", ja: "複数のAIモデルを一か所で使える大学AIプラットフォームで、学生・教員・職員の役割別アプリとアプリマーケットを備えています。" } },
+  { name: "Vital OnCare", kind: "Web app", status: "dev",
+    text: { en: "Multidisciplinary community health check, care map, tailored plan and follow-up across age groups, using smartphone sensors.", ko: "스마트폰 센서를 활용해 연령대별 건강확인, 건강지도, 맞춤계획, 지속관리를 하는 다학제 지역사회 앱입니다.", ja: "スマートフォンのセンサーを用い、年代別の健康確認、健康マップ、個別計画、継続管理を行う多職種の地域アプリです。" } },
+  { name: "OnVoice", kind: "Web app", status: "dev",
+    text: { en: "Voice-based screening for depressive symptoms built on public speech datasets.", ko: "공개 음성 데이터를 바탕으로 목소리에서 우울 증상을 선별합니다.", ja: "公開音声データに基づき、声から抑うつ症状をスクリーニングします。" } },
+  { name: "GHU Open", kind: "Journal · OJS", status: "live", link: "https://ghuopen.org",
+    text: { en: "International peer-reviewed open journal founded and edited by the PI (ISSN 3140-6955).", ko: "연구책임자가 창간하고 편집위원장을 맡은 국제 동료심사 오픈 학술지입니다(ISSN 3140-6955).", ja: "研究責任者が創刊し編集委員長を務める国際査読オープンジャーナルです(ISSN 3140-6955)。" } }
+];

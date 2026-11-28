@@ -244,9 +244,9 @@
 
   const DRAW = { frailty, pain, movement, ai };
   const CAP = {
-    frailty: { en: "Prefrontal HbO₂ rises when a cognitive task is added to walking, and step timing becomes more variable.", ko: "보행에 인지과제가 더해지면 전전두엽 HbO₂가 오르고 걸음 시간의 변동성이 커집니다.", ja: "歩行に認知課題が加わると前頭前野のHbO₂が上昇し、歩行時間のばらつきが大きくなります。" },
-    pain: { en: "Anodal tDCS over the motor cortex: ramped 2 mA current, field flow between electrodes, and pain rating alongside.", ko: "운동피질 양극 tDCS: 2 mA까지 서서히 오르는 전류, 전극 사이 전류 흐름, 그리고 통증 점수를 함께 봅니다.", ja: "運動野への陽極tDCS:2 mAまで漸増する電流、電極間の電流の流れ、痛みの評価を並べて示します。" },
-    movement: { en: "Sagittal kinematics under a barbell: knee, ankle and hip angles with quadriceps (vastus lateralis) EMG.", ko: "바벨 부하 스쿼트의 시상면 운동학: 무릎·발목·엉덩관절 각도와 외측광근 근전도를 함께 봅니다.", ja: "バーベル負荷スクワットの矢状面運動学:膝・足首・股関節の角度と外側広筋の筋電図。" },
+    frailty: { en: "Prefrontal HbO₂ rises when a cognitive task is added to walking; rings on the floor mark each heel strike.", ko: "보행에 인지과제가 더해지면 전전두엽 HbO₂가 오릅니다. 바닥의 고리는 발뒤꿈치가 닿는 순간을 표시합니다.", ja: "歩行に認知課題が加わると前頭前野のHbO₂が上昇します。床のリングは踵接地の瞬間を示します。" },
+    pain: { en: "Anodal tDCS over the motor cortex: the current ramps to 2 mA and flows from anode to cathode through the cortex.", ko: "운동피질 양극 tDCS: 전류가 2 mA까지 서서히 오르고, 양극에서 대뇌피질을 지나 음극으로 흐릅니다.", ja: "運動野への陽極tDCS:電流が2 mAまで漸増し、陽極から大脳皮質を通って陰極へ流れます。" },
+    movement: { en: "Squat in the sagittal plane: knee and hip angles, the path of the knee and ground reaction force at each foot.", ko: "시상면 스쿼트: 무릎·엉덩관절 각도, 무릎의 이동 궤적, 양발의 지면반력을 함께 봅니다.", ja: "矢状面のスクワット:膝・股関節の角度、膝の軌跡、両足の床反力を示します。" },
     ai: { en: "Signals from fNIRS, HRV, respiration, gait and patient reports are fused, then sorted into phenotypes matched to an intervention.", ko: "fNIRS·HRV·호흡·보행·자기보고 신호를 융합해 표현형으로 나누고, 표현형마다 맞는 중재를 연결합니다.", ja: "fNIRS・HRV・呼吸・歩行・自己報告の信号を融合して表現型に分け、それぞれに合う介入を対応づけます。" }
   };
 
@@ -263,8 +263,9 @@
       if (on && !reduce) raf = requestAnimationFrame(frame);
     };
     size(); frame(performance.now());
+    fig._stop = () => { on = false; cancelAnimationFrame(raf); cv.remove(); };
     new ResizeObserver(() => { size(); frame(performance.now()); }).observe(cv);
-    new IntersectionObserver((es) => es.forEach((e) => { on = e.isIntersecting; cancelAnimationFrame(raf); if (on && !reduce) raf = requestAnimationFrame(frame); }), { threshold: .05 }).observe(cv);
+    new IntersectionObserver((es) => es.forEach((e) => { if (!cv.isConnected) return; on = e.isIntersecting; cancelAnimationFrame(raf); if (on && !reduce) raf = requestAnimationFrame(frame); }), { threshold: .05 }).observe(cv);
     if (document.fonts) document.fonts.ready.then(() => frame(performance.now()));
   }
   window.mountViz = () => document.querySelectorAll("[data-viz]").forEach(mount);

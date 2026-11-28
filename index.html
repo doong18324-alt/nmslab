@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NMS Lab — Novel Medical Science | Gwangju Health University</title>
 <meta name="description" content="We measure the aging brain while the body is moving. Novel Medical Science Lab, AI Sports Tech Research Center, Gwangju Health University.">
-<link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/nmsl-icon-64.png">
+<link rel="apple-touch-icon" href="assets/img/nmsl-touch-180.png">
 <meta property="og:title" content="NMS Lab — Novel Medical Science">
 <meta property="og:image" content="https://nmslab.org/assets/img/og-image.png">
 <meta property="og:type" content="website">
@@ -183,8 +184,26 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] .sp .hd
 html:not([lang="en"]) .hero h1{line-height:1.18;font-size:clamp(40px,6.6vw,78px)}
 html:not([lang="en"]) .eyebrow,html:not([lang="en"]) .instr{text-transform:none;letter-spacing:.02em}
 
+
+/* hero HUD */
+.hud{position:absolute;right:max(32px,calc((100vw - var(--maxw))/2 + 32px));bottom:44px;width:290px;z-index:1;
+  padding:14px 16px 12px;border-radius:12px;border:1px solid rgba(255,255,255,.08);
+  background:linear-gradient(180deg,rgba(20,21,26,.62),rgba(12,12,15,.62));
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);
+  font-family:'IBM Plex Mono',monospace;color:var(--fg-3);font-size:10.5px;letter-spacing:.04em}
+.hud-hd{display:flex;align-items:baseline;gap:8px;margin-bottom:8px}
+.hud-hd span{flex:1;text-transform:uppercase;letter-spacing:.12em}
+.hud-hd b{font-weight:500;font-size:17px;color:var(--hbo);letter-spacing:0;font-variant-numeric:tabular-nums}
+.hud-hd em{font-style:normal;opacity:.7}
+#hudSpark{display:block;width:100%;height:64px}
+.hud-ft{display:flex;gap:14px;margin-top:8px;opacity:.85}
+.hud-ft span:last-child{margin-left:auto}
+.hud-ft i{display:inline-block;width:12px;height:2px;vertical-align:middle;margin-right:6px;border-radius:2px}
+.hud-ft i.o{background:#FF7A18}.hud-ft i.b{background:#5B8FC7}
+@media(max-width:900px){.hud{display:none}}
 /* logo */
-.mark .logo-mark{height:34px;width:auto;display:block;flex:none}
+.mark .logo-lockup{height:40px;width:auto;display:block;flex:none}
+@media(max-width:640px){.mark .logo-lockup{height:32px}}
 footer .foot-brand{flex-basis:100%;margin-bottom:6px}
 footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 </style>
@@ -194,8 +213,7 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 <nav>
   <div class="navin">
     <a class="mark" href="index.html" aria-label="NMS Lab home">
-      <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="33" height="34">
-      <b>NMS Lab</b><span>Novel Medical Science</span>
+      <img class="logo-lockup" src="assets/img/logo-lockup.png" alt="NMS Lab, Novel Medical Science" width="140" height="40">
     </a>
     <div class="navright">
       <div class="links">
@@ -225,6 +243,11 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
       <span>—</span>
       <b id="stateLabel" data-state="rest">REST</b>
     </div>
+  </div>
+  <div class="hud" aria-hidden="true">
+    <div class="hud-hd"><span>Prefrontal &middot; &Delta;HbO<sub>2</sub></span><b id="hudVal">+0.00</b><em>a.u.</em></div>
+    <canvas id="hudSpark"></canvas>
+    <div class="hud-ft"><span><i class="o"></i>HbO<sub>2</sub></span><span><i class="b"></i>HbR</span><span>8 ch &middot; 10 Hz &middot; simulated</span></div>
   </div>
   <div class="scrollcue">Scroll<span></span></div>
 </header>
@@ -324,7 +347,7 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
   </section>
 
   <footer class="wrap">
-    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-mark.png" alt="NMS Lab" width="43" height="44"></a>
+    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-lockup.png" alt="NMS Lab, Novel Medical Science" width="154" height="44"></a>
     <span data-i18n="foot.org">NMS Lab · Novel Medical Science · Gwangju Health University</span>
     <span><span data-i18n="foot.loc">Gwangju, Republic of Korea</span> · <a href="https://orcid.org/0000-0001-6538-3872">0000-0001-6538-3872</a></span>
   </footer>
@@ -343,6 +366,20 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
   var IW = 1671, IH = 941;
   /* NIRSIT-style forehead montage: optodes on the scalp line, alternating source / detector */
   var OPT = [[374,545],[388,488],[395,431],[409,374],[433,317],[469,262]];
+  /* forehead scalp line traced from the image, smoothed; each point carries its outward normal */
+  var SCALP=[[371,548],[376,520],[383,492],[389,464],[393,436],[399,408],[407,380],[418,352],[432,324],[448,296],[468,268],[491,240],[518,214]];
+  var BAND=(function(){ var out=[],i,j,N=8,P=SCALP;
+    function cr(p0,p1,p2,p3,t){var t2=t*t,t3=t2*t;return 0.5*((2*p1)+(-p0+p2)*t+(2*p0-5*p1+4*p2-p3)*t2+(-p0+3*p1-3*p2+p3)*t3);}
+    for(i=0;i<P.length-1;i++) for(j=0;j<N;j++){ var t=j/N, a=P[Math.max(0,i-1)], b=P[i], c=P[i+1], d=P[Math.min(P.length-1,i+2)];
+      out.push([cr(a[0],b[0],c[0],d[0],t), cr(a[1],b[1],c[1],d[1],t)]); }
+    out.push(P[P.length-1].slice());
+    for(i=0;i<out.length;i++){ var p=out[Math.max(0,i-1)], n=out[Math.min(out.length-1,i+1)], tx=n[0]-p[0], ty=n[1]-p[1], l=Math.hypot(tx,ty)||1,
+        nx=ty/l, ny=-tx/l; if(nx>0){nx=-nx;ny=-ny;} out[i][0]+=nx*9; out[i][1]+=ny*9; out[i].push(nx,ny); }
+    return out; })();
+  var NODE_T=[0.06,0.21,0.36,0.51,0.66,0.81,0.95];
+  var hs=document.getElementById('hudSpark'), hctx=hs?hs.getContext('2d'):null, hv=document.getElementById('hudVal'), hd=1;
+  function fitHud(){ if(!hs) return; hd=Math.min(window.devicePixelRatio||1,2); var r=hs.getBoundingClientRect(); hs.width=Math.max(1,Math.round(r.width*hd)); hs.height=Math.max(1,Math.round(r.height*hd)); }
+  addEventListener('resize',fitHud,{passive:true}); fitHud();
   var head = new Image(), brain = new Image(), ready = 0;
   head.onload = brain.onload = function(){ ready++; };
   head.src = 'assets/img/hero-head.webp';
@@ -410,49 +447,75 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
       ctx.drawImage(glow,L.x,L.y);
       ctx.globalCompositeOperation='source-over';
 
-      /* 3 photon paths: banana-shaped arcs from each source into the cortex and back */
-      var lw=Math.max(1,DPR*1.1);
-      for(q=0;q<5;q++){
-        var p=OPT[q], r=OPT[q+1];
-        var px1=L.x+p[0]*L.k, py1=L.y+p[1]*L.k, px2=L.x+r[0]*L.k, py2=L.y+r[1]*L.k;
-        var ddx=px2-px1, ddy=py2-py1, dd=Math.sqrt(ddx*ddx+ddy*ddy);
-        var nnx=-ddy/dd, nny=ddx/dd; if(nnx<0){nnx=-nnx;nny=-nny;}
-        var depth=115*L.k;
-        var cxp=(px1+px2)/2+nnx*depth, cyp=(py1+py2)/2+nny*depth;
-        var s2=Math.max(-1,Math.min(1,ch[q]/SCALE)), aa=0.12+0.5*Math.abs(s2);
-        ctx.beginPath(); ctx.moveTo(px1,py1); ctx.quadraticCurveTo(cxp,cyp,px2,py2);
-        ctx.strokeStyle = s2>=0 ? 'rgba(255,140,50,'+aa+')' : 'rgba(110,160,220,'+aa+')';
-        ctx.lineWidth=lw; ctx.stroke();
-        /* a photon travelling along the arc */
-        var ph=((tt*0.55+q*0.21)%1);
-        var u=1-ph, bx=u*u*px1+2*u*ph*cxp+ph*ph*px2, byy=u*u*py1+2*u*ph*cyp+ph*ph*py2;
-        ctx.beginPath(); ctx.arc(bx,byy,Math.max(1.4,2.2*DPR*L.k*1.4),0,TAU);
-        ctx.fillStyle='rgba(255,190,120,'+(0.35+0.5*Math.abs(s2))+')'; ctx.fill();
-      }
+      /* 3 headband with embedded optodes, sitting on the forehead */
+      var band=BAND.map(function(b){return [L.x+b[0]*L.k, L.y+b[1]*L.k, b[2], b[3]];});
+      var bw=Math.max(10*DPR, 26*L.k);
+      ctx.lineCap='round'; ctx.lineJoin='round';
+      function bandPath(off){ ctx.beginPath(); band.forEach(function(b,ix){ var x=b[0]+b[2]*off, y=b[1]+b[3]*off; ix?ctx.lineTo(x,y):ctx.moveTo(x,y); }); }
+      bandPath(0); ctx.strokeStyle='rgba(150,160,180,.22)'; ctx.lineWidth=bw+2*DPR; ctx.stroke();
+      bandPath(0); ctx.strokeStyle='rgba(13,15,20,.94)'; ctx.lineWidth=bw; ctx.stroke();
+      bandPath(bw*0.28); ctx.strokeStyle='rgba(255,255,255,.07)'; ctx.lineWidth=Math.max(1,DPR*1.2); ctx.stroke();
+      bandPath(-bw*0.30); ctx.strokeStyle='rgba(255,122,24,'+(0.10+0.25*act)+')'; ctx.lineWidth=Math.max(1,DPR); ctx.stroke();
 
-      /* 4 optodes on the forehead */
-      var RR=Math.max(2.6*DPR, 9*L.k);
-      OPT.forEach(function(o,ix){
-        var ox=L.x+o[0]*L.k, oy=L.y+o[1]*L.k;
-        ctx.beginPath(); ctx.arc(ox,oy,RR,0,TAU);
-        if(ix%2===0){ ctx.fillStyle='rgba(255,122,24,.95)'; ctx.shadowColor='rgba(255,122,24,.9)'; ctx.shadowBlur=12*DPR; ctx.fill(); ctx.shadowBlur=0; }
-        else { ctx.fillStyle='#08080A'; ctx.fill(); ctx.strokeStyle='rgba(225,220,212,.85)'; ctx.lineWidth=Math.max(1,DPR*1.2); ctx.stroke(); }
+      /* optode positions along the band */
+      var nodes=NODE_T.map(function(t){ var f=t*(band.length-1), i0=Math.floor(f), fr=f-i0, a=band[i0], b=band[Math.min(i0+1,band.length-1)];
+        return {x:a[0]+(b[0]-a[0])*fr, y:a[1]+(b[1]-a[1])*fr, ox:a[2], oy:a[3]}; });
+
+      /* 4 photon migration: diffuse banana-shaped fields between neighbouring optodes */
+      ctx.globalCompositeOperation='lighter';
+      for(q=0;q<nodes.length-1;q++){
+        var n1=nodes[q], n2=nodes[q+1], cvq=ch[Math.min(q,4)];
+        var sv2=Math.max(-1,Math.min(1,cvq/SCALE)), mag2=0.25+0.75*Math.abs(sv2);
+        var sep=Math.hypot(n2.x-n1.x,n2.y-n1.y), ix=-(n1.ox+n2.ox)/2, iy=-(n1.oy+n2.oy)/2;
+        var mx2=(n1.x+n2.x)/2, my2=(n1.y+n2.y)/2;
+        var col2=sv2>=0?'255,150,70':'120,170,230';
+        for(var lay=0;lay<6;lay++){
+          var dep=sep*(0.35+lay*0.13);
+          ctx.beginPath(); ctx.moveTo(n1.x,n1.y); ctx.quadraticCurveTo(mx2+ix*dep*2, my2+iy*dep*2, n2.x,n2.y);
+          ctx.strokeStyle='rgba('+col2+','+(0.035*mag2*(1.2-lay*0.12))+')'; ctx.lineWidth=Math.max(1,(3.2-lay*0.35)*DPR*L.k*2); ctx.stroke();
+        }
+        var cx2=mx2+ix*sep*0.62*2, cy2=my2+iy*sep*0.62*2;
+        for(var ph2=0;ph2<2;ph2++){
+          var u0=((tt*0.32+q*0.17+ph2*0.5)%1);
+          for(var tr=0;tr<5;tr++){
+            var u=Math.max(0,u0-tr*0.018), w1=1-u;
+            var px3=w1*w1*n1.x+2*w1*u*cx2+u*u*n2.x, py3=w1*w1*n1.y+2*w1*u*cy2+u*u*n2.y;
+            ctx.beginPath(); ctx.arc(px3,py3,Math.max(0.8*DPR,(1.9-tr*0.3)*DPR),0,TAU);
+            ctx.fillStyle='rgba('+col2+','+((0.55-tr*0.1)*mag2)+')'; ctx.fill();
+          }
+        }
+      }
+      ctx.globalCompositeOperation='source-over';
+
+      /* 5 optodes: sources glow, detectors are dark sensors */
+      var rr=Math.max(3*DPR, 7.5*L.k);
+      nodes.forEach(function(n,ix){
+        if(ix%2===0){
+          var g3=ctx.createRadialGradient(n.x,n.y,0,n.x,n.y,rr*3.2);
+          g3.addColorStop(0,'rgba(255,170,90,'+(0.55+0.35*act)+')'); g3.addColorStop(1,'rgba(255,122,24,0)');
+          ctx.fillStyle=g3; ctx.beginPath(); ctx.arc(n.x,n.y,rr*3.2,0,TAU); ctx.fill();
+          ctx.beginPath(); ctx.arc(n.x,n.y,rr,0,TAU); ctx.fillStyle='#FF8A2E'; ctx.fill();
+          ctx.beginPath(); ctx.arc(n.x,n.y,rr*0.45,0,TAU); ctx.fillStyle='#FFE2C2'; ctx.fill();
+        } else {
+          ctx.beginPath(); ctx.arc(n.x,n.y,rr*1.05,0,TAU); ctx.fillStyle='#0B0E14'; ctx.fill();
+          ctx.strokeStyle='rgba(185,198,218,.75)'; ctx.lineWidth=Math.max(1,DPR*1.1); ctx.stroke();
+          ctx.beginPath(); ctx.arc(n.x,n.y,rr*0.38,0,TAU); ctx.fillStyle='rgba(120,170,230,.9)'; ctx.fill();
+        }
       });
     }
 
-    /* 5 live traces */
-    var nar=(W/DPR)<820, by=H*0.90, bh=H*0.07, bx0=nar?W*0.04:W*0.58, bx1=nar?W*0.96:W*0.97, WIN=42;
-    for(var seti=0;seti<2;seti++){
-      var data=seti?E.hbo:E.hbr, col=seti?'rgba(255,122,24,':'rgba(91,143,199,';
-      for(var chn=0;chn<E.NCH;chn++){
-        var lead=(chn===0||chn===3||chn===4||chn===7);
-        ctx.beginPath();
-        for(var k=0;k<=60;k++){
-          var t2=tt-WIN+k/60*WIN, xx=bx0+(k/60)*(bx1-bx0), yy=by-(E.at(data[chn],t2)/0.9)*bh;
-          k===0?ctx.moveTo(xx,yy):ctx.lineTo(xx,yy);
-        }
-        ctx.strokeStyle=col+(lead?0.26:0.09)+')'; ctx.lineWidth=(lead?1.4:0.8)*DPR; ctx.lineJoin='round'; ctx.stroke();
-      }
+    /* 6 HUD sparkline */
+    if(hs){
+      var sw=hs.width, sh=hs.height; hctx.clearRect(0,0,sw,sh);
+      hctx.strokeStyle='rgba(255,255,255,.06)'; hctx.lineWidth=1; hctx.beginPath(); hctx.moveTo(0,sh*0.62); hctx.lineTo(sw,sh*0.62); hctx.stroke();
+      var WIN2=40, NP=80;
+      function line(arrs,colr,lw2,scale2){ hctx.beginPath(); for(var k2=0;k2<=NP;k2++){ var t3=tt-WIN2+k2/NP*WIN2, vv=0;
+          for(var a3=0;a3<arrs.length;a3++) vv+=E.at(arrs[a3],t3); vv/=arrs.length;
+          var xx2=k2/NP*sw, yy2=sh*0.62-vv/0.75*sh*0.55*scale2; k2?hctx.lineTo(xx2,yy2):hctx.moveTo(xx2,yy2);} hctx.strokeStyle=colr; hctx.lineWidth=lw2; hctx.lineJoin='round'; hctx.stroke(); }
+      for(var c4=0;c4<E.NCH;c4++) line([E.hbo[c4]],'rgba(255,122,24,.13)',1*hd,1);
+      line(E.hbr,'rgba(91,143,199,.95)',1.6*hd,1);
+      line(E.hbo,'rgba(255,122,24,1)',1.8*hd,1);
+      if(hv){ var mv=0; for(var c5=0;c5<E.NCH;c5++) mv+=E.at(E.hbo[c5],tt); mv/=E.NCH; hv.textContent=(mv>=0?'+':'')+mv.toFixed(2); }
     }
   }
   var lastLabel='';

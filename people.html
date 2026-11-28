@@ -5,8 +5,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>People — NMS Lab | Novel Medical Science</title>
 <meta name="description" content="Faculty and researchers of the Novel Medical Science Lab, Gwangju Health University.">
-<link rel="icon" type="image/png" href="assets/img/favicon.png?v=2">
-<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=2">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="assets/img/nmsl-icon-64.png">
+<link rel="apple-touch-icon" href="assets/img/nmsl-touch-180.png">
 <meta property="og:title" content="NMS Lab — Novel Medical Science">
 <meta property="og:image" content="https://nmslab.org/assets/img/og-image.png">
 <meta property="og:type" content="website">
@@ -254,7 +255,8 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] h4,html
 html:not([lang="en"]) .eyebrow,html:not([lang="en"]) .instr,html:not([lang="en"]) .theme .kw{text-transform:none;letter-spacing:.02em}
 
 /* logo */
-.mark .logo-mark{height:34px;width:auto;display:block;flex:none}
+.mark .logo-lockup{height:40px;width:auto;display:block;flex:none}
+@media(max-width:640px){.mark .logo-lockup{height:32px}}
 footer .foot-brand{flex-basis:100%;margin-bottom:6px}
 footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 </style>
@@ -265,8 +267,7 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 <nav>
   <div class="navin">
     <a class="mark" href="index.html" aria-label="NMS Lab home">
-      <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="33" height="34">
-      <b>NMS Lab</b><span>Novel Medical Science</span>
+      <img class="logo-lockup" src="assets/img/logo-lockup.png" alt="NMS Lab, Novel Medical Science" width="140" height="40">
     </a>
     <div class="navright">
       <div class="links">
@@ -352,7 +353,7 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
   </section>
 
   <footer>
-    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-mark.png" alt="NMS Lab" width="43" height="44"></a>
+    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-lockup.png" alt="NMS Lab, Novel Medical Science" width="154" height="44"></a>
     <span data-i18n="foot.org">NMS Lab · Novel Medical Science · Gwangju Health University</span>
     <span><span data-i18n="foot.loc">Gwangju, Republic of Korea</span> · <a href="https://orcid.org/0000-0001-6538-3872">0000-0001-6538-3872</a></span>
   </footer>

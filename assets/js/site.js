@@ -75,10 +75,11 @@
     news(el) {
       const list = el.dataset.limit ? NEWS.slice(0, +el.dataset.limit) : NEWS;
       el.innerHTML = list.length ? list.map((n) => `
-        <article class="news"><span class="d">${esc(n.date)}</span><h3>${esc(T(n.title))}</h3><p>${esc(T(n.text))}</p>
-        ${n.link ? more(n.link, UI(n.linkLabel || "viewpaper"), /^https?:/.test(n.link)) : ""}</article>`).join("") : `<p class="empty">${UI("news.empty")}</p>`;
-      const ctrl = document.querySelector(`[data-scroll="${el.id}"]`);
-      if (ctrl) ctrl.querySelectorAll("button").forEach((b) => b.addEventListener("click", () => el.scrollBy({ left: (+b.dataset.d) * 420, behavior: "smooth" })));
+        <li class="nrow rv">
+          <div class="n-when"><span class="d">${esc(n.date)}</span>${n.tag ? `<span class="n-tag">${esc(T(n.tag))}</span>` : ""}</div>
+          <div class="n-body"><h3>${esc(T(n.title))}</h3><p>${esc(T(n.text))}</p></div>
+          <div class="n-go">${n.link ? more(n.link, UI(n.linkLabel || "viewpaper"), /^https?:/.test(n.link)) : ""}</div>
+        </li>`).join("") : `<li class="empty">${UI("news.empty")}</li>`;
     },
     areas(el) {
       el.innerHTML = RESEARCH.map((r, i) => `

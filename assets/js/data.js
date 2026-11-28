@@ -249,64 +249,91 @@ const MEMBERS = [
 ];
 
 const NEWS = [
- {
-  "date": "2026.11",
-  "title": {
-   "en": "GHU Open publishes its inaugural issue",
-   "ko": "GHU Open 창간호 발행",
-   "ja": "GHU Open 創刊号を発行"
+  {
+    date: "2026.11",
+    tag: { en: "Contract", ko: "용역", ja: "受託研究" },
+    title: { en: "Quality indicators for home-visit tailored exercise", ko: "방문맞춤운동 품질평가지표 개발 용역 착수", ja: "訪問個別運動の品質評価指標開発を受託" },
+    text: {
+      en: "Commissioned by the Gwangju Social Service Institute, the lab is developing service quality indicators, assessment and monitoring tools, a five-stage life-space exercise programme and a digital assessment platform for home-visit tailored exercise in Gwangju integrated care.",
+      ko: "광주사회서비스원의 의뢰로 광주다움 통합돌봄 방문맞춤운동의 서비스 품질평가지표, 평가·모니터링 도구, 생활공간 표현형 5단계 운동 프로그램, 디지털 평가 플랫폼을 개발하고 있습니다.",
+      ja: "光州社会サービス院の委託により、光州型統合ケアの訪問個別運動について、サービス品質評価指標、評価・モニタリングツール、生活空間フェノタイプ5段階の運動プログラム、デジタル評価プラットフォームを開発しています。"
+    },
+    link: "research.html#projects", linkLabel: "viewproject"
   },
-  "text": {
-   "en": "The international peer-reviewed journal edited by the lab’s PI released Vol. 1, No. 1 and received ISSN 3140-6955.",
-   "ko": "연구책임자가 편집위원장을 맡은 국제 동료심사 학술지가 Vol. 1, No. 1을 발행하고 ISSN 3140-6955를 받았습니다.",
-   "ja": "研究室のPIが編集委員長を務める国際査読誌がVol. 1, No. 1を発行し、ISSN 3140-6955を取得しました。"
+  {
+    date: "2026.11",
+    tag: { en: "Journal", ko: "학술지", ja: "学術誌" },
+    title: { en: "GHU Open publishes its inaugural issue", ko: "GHU Open 창간호 발행", ja: "GHU Open 創刊号を発行" },
+    text: {
+      en: "The international peer-reviewed journal edited by the lab's PI released Vol. 1, No. 1 and received ISSN 3140-6955.",
+      ko: "연구책임자가 편집위원장을 맡은 국제 동료심사 학술지가 Vol. 1, No. 1을 발행하고 ISSN 3140-6955를 받았습니다.",
+      ja: "研究室のPIが編集委員長を務める国際査読誌がVol. 1, No. 1を発行し、ISSN 3140-6955を取得しました。"
+    },
+    link: "https://ghuopen.org", linkLabel: "visit"
   },
-  "link": "https://ghuopen.org",
-  "linkLabel": "visit"
- },
- {
-  "date": "2026.11",
-  "title": {
-   "en": "Exercise meta-analysis in an ADHD model accepted",
-   "ko": "ADHD 동물모델 운동 효과 메타분석 게재 승인",
-   "ja": "ADHDモデルの運動効果メタ分析が採択"
+  {
+    date: "2026.11",
+    tag: { en: "Paper", ko: "논문", ja: "論文" },
+    title: { en: "Exercise meta-analysis in an ADHD model accepted", ko: "ADHD 동물모델 운동 효과 메타분석 게재 승인", ja: "ADHDモデルの運動効果メタ分析が採択" },
+    text: {
+      en: "A systematic review and meta-analysis of exercise in the spontaneously hypertensive rat model was accepted in Neurology and Clinical Neuroscience (Wiley).",
+      ko: "자연발생 고혈압 쥐(SHR) 모델에서 운동 효과를 종합한 체계적 문헌고찰·메타분석이 Neurology and Clinical Neuroscience(Wiley)에 게재 승인되었습니다.",
+      ja: "自然発症高血圧ラット(SHR)モデルにおける運動効果の系統的レビュー・メタ分析が Neurology and Clinical Neuroscience(Wiley)に採択されました。"
+    }
   },
-  "text": {
-   "en": "A systematic review and meta-analysis of exercise in the spontaneously hypertensive rat model was accepted in Neurology and Clinical Neuroscience (Wiley).",
-   "ko": "자연발생 고혈압 쥐(SHR) 모델에서 운동 효과를 종합한 체계적 문헌고찰·메타분석이 Neurology and Clinical Neuroscience(Wiley)에 게재 승인되었습니다.",
-   "ja": "自然発症高血圧ラット(SHR)モデルにおける運動効果の系統的レビュー・メタ分析が Neurology and Clinical Neuroscience(Wiley)に採択されました。"
+  {
+    date: "2026.10",
+    tag: { en: "Industry", ko: "산학", ja: "産学" },
+    title: { en: "AI motion assessment meets workplace health", ko: "AI 모션평가, 산업 현장의 건강을 만나다", ja: "AIモーション評価が職場の健康と出会う" },
+    text: {
+      en: "With VISOL and Sahmyook University, the lab began an industry consulting project building assessment criteria for an AI 3D motion assessment solution: manual lifting, static posture analysis and 24 preventive stretches.",
+      ko: "(주)비솔, 삼육대학교와 함께 AI 3D 모션평가 솔루션의 평가기준을 개발하는 산학 컨설팅을 시작했습니다. 중량물 들기, 정적 체형분석, 예방 스트레칭 24종을 다룹니다.",
+      ja: "VISOL、三育大学校とともに、AI 3Dモーション評価ソリューションの評価基準を開発する産学コンサルティングを開始しました。重量物挙上、静的姿勢分析、予防ストレッチ24種を扱います。"
+    },
+    link: "research.html#projects", linkLabel: "viewproject"
+  },
+  {
+    date: "2026.09",
+    tag: { en: "Grant", ko: "과제", ja: "課題" },
+    title: { en: "NRF Basic Research grant begins", ko: "한국연구재단 기본연구 과제 시작", ja: "韓国研究財団の基本研究課題が開始" },
+    text: {
+      en: "BPS-PPIS, a five-year programme on multimodal phenotyping and precision intervention for chronic pain, started with NRF support (RS-2026-25591593).",
+      ko: "만성통증의 멀티모달 표현형과 정밀중재를 다루는 5개년 과제 BPS-PPIS가 한국연구재단 지원으로 시작되었습니다(RS-2026-25591593).",
+      ja: "慢性疼痛のマルチモーダル表現型と精密介入を扱う5か年課題BPS-PPISが、韓国研究財団の支援で始まりました(RS-2026-25591593)。"
+    },
+    link: "research.html#flagship", linkLabel: "explore"
+  },
+  {
+    date: "2026",
+    tag: { en: "Partnership", ko: "협력", ja: "連携" },
+    title: { en: "Toward digital healthcare with KOPTI", ko: "한국광기술원과 디지털헬스케어로", ja: "KOPTIとデジタルヘルスケアへ" },
+    text: {
+      en: "Gwangju Health University and Sahmyook University met with the AI Bio-Health Research Center of the Korea Photonics Technology Institute (KOPTI) to discuss joint research in AI-driven digital healthcare and rehabilitation.",
+      ko: "광주보건대학교와 삼육대학교가 한국광기술원 AI바이오헬스연구센터와 만나 AI 기반 디지털헬스케어·재활 공동연구를 논의했습니다.",
+      ja: "光州保健大学校と三育大学校は、韓国光技術院(KOPTI)AIバイオヘルス研究センターと、AIを活用したデジタルヘルスケア・リハビリテーションの共同研究について協議しました。"
+    }
+  },
+  {
+    date: "2025.04",
+    tag: { en: "Paper", ko: "논문", ja: "論文" },
+    title: { en: "tDCS trial published in Brain Sciences", ko: "tDCS 3군 무작위 대조시험 Brain Sciences 게재", ja: "tDCS 3群ランダム化比較試験がBrain Sciencesに掲載" },
+    text: {
+      en: "A single-blind, three-armed randomised controlled trial of joint-biased rehabilitation combined with tDCS in chronic ankle instability.",
+      ko: "만성 발목 불안정성에서 관절 중심 재활과 tDCS 병행 효과를 본 단일맹검 3군 무작위 대조시험입니다.",
+      ja: "慢性足関節不安定症で関節重視のリハビリとtDCSの併用効果を調べた単盲検3群ランダム化比較試験です。"
+    },
+    link: "https://doi.org/10.3390/brainsci15050458", linkLabel: "viewpaper"
+  },
+  {
+    date: "2021",
+    tag: { en: "Report", ko: "보고서", ja: "報告書" },
+    title: { en: "Policy report on home-visit physical therapy", ko: "방문물리치료 국외 현황 정책연구보고서 발간", ja: "訪問理学療法の政策研究報告書を発刊" },
+    text: {
+      en: "2020 Policy Research Report: An Analysis of Home-Visit Physical Therapy Abroad, by Seungwon Lee, Jihye Jung and Hyunjoong Kim with the Seoul branch of the Korean Physical Therapy Association, was published by Euihak Seowon (ISBN 9791163080329).",
+      ko: "이승원, 정지혜, 김현중과 대한물리치료사협회 서울특별시회가 참여한 「2020 정책연구보고서: 방문물리치료의 국외 현황분석」이 의학서원에서 발간되었습니다(ISBN 9791163080329).",
+      ja: "李承元、鄭智惠、金賢重と大韓理学療法士協会ソウル特別市会による「2020政策研究報告書:訪問理学療法の国外現況分析」が医学書院(韓国)から発刊されました(ISBN 9791163080329)。"
+    }
   }
- },
- {
-  "date": "2026.09",
-  "title": {
-   "en": "NRF Basic Research grant begins",
-   "ko": "한국연구재단 기본연구 과제 시작",
-   "ja": "韓国研究財団の基本研究課題が開始"
-  },
-  "text": {
-   "en": "BPS-PPIS, a five-year programme on multimodal phenotyping and precision intervention for chronic pain, started with NRF support (RS-2026-25591593).",
-   "ko": "만성통증의 멀티모달 표현형과 정밀중재를 다루는 5개년 과제 BPS-PPIS가 한국연구재단 지원으로 시작되었습니다(RS-2026-25591593).",
-   "ja": "慢性疼痛のマルチモーダル表現型と精密介入を扱う5か年課題BPS-PPISが、韓国研究財団の支援で始まりました(RS-2026-25591593)。"
-  },
-  "link": "research.html#flagship",
-  "linkLabel": "explore"
- },
- {
-  "date": "2025.04",
-  "title": {
-   "en": "tDCS timing trial published in Brain Sciences",
-   "ko": "tDCS 3군 무작위 대조시험 Brain Sciences 게재",
-   "ja": "tDCS 3群ランダム化比較試験がBrain Sciencesに掲載"
-  },
-  "text": {
-   "en": "A single-blind, three-armed randomised controlled trial of joint-biased rehabilitation combined with tDCS in chronic ankle instability.",
-   "ko": "만성 발목 불안정성에서 관절 중심 재활과 tDCS 병행 효과를 본 단일맹검 3군 무작위 대조시험입니다.",
-   "ja": "慢性足関節不安定症で関節重視のリハビリとtDCSの併用効果を調べた単盲検3群ランダム化比較試験です。"
-  },
-  "link": "https://doi.org/10.3390/brainsci15050458",
-  "linkLabel": "viewpaper"
- }
 ];
 
 const PUBLICATIONS = [

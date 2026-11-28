@@ -13,6 +13,8 @@
 <link rel="icon" type="image/png" href="assets/img/nmsl-icon-64.png">
 <link rel="apple-touch-icon" href="assets/img/nmsl-touch-180.png">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable.min.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap">
 <link rel="stylesheet" href="assets/css/style.css">
 </head>
 <body data-page="home">
@@ -20,6 +22,7 @@
 <main>
 <section class="hero">
   <img class="hero-img" src="assets/img/hero-brain-front.webp" alt="" fetchpriority="high">
+  <div class="fig-hud" aria-hidden="true"><span class="hud-tl">FIG.01 / CORTEX</span><span class="hud-br">fNIRS · tDCS · AI</span></div>
   <div class="wrap">
     <p class="eyebrow" data-i18n="home.eyebrow"></p>
     <h1 class="display" data-i18n="home.h1"></h1>
@@ -58,11 +61,10 @@
   <ul class="rows" data-render="rows" data-limit="6"></ul>
 </div></section>
 
-<section class="sec" style="padding-bottom:96px"><div class="wrap scroller-head">
-  <h2 class="headline" data-i18n="home.news">News.</h2>
-  <div class="scroller-ctrl" data-scroll="newsrail"><button data-d="-1" aria-label="Previous news" data-i18n-aria="news.prev"><svg viewBox="0 0 10 10"><path d="M7 1L3 5l4 4"/></svg></button><button data-d="1" aria-label="Next news" data-i18n-aria="news.next"><svg viewBox="0 0 10 10"><path d="M3 1l4 4-4 4"/></svg></button></div>
-</div>
-<div class="scroller" id="newsrail" data-render="news"></div></section>
+<section class="sec news-sec"><div class="wrap">
+  <div class="sec-head"><h2 class="headline" data-i18n="home.news">News.</h2><a class="more" href="news.html"><span data-i18n="allnews">All news</span><svg viewBox="0 0 10 10"><path d="M3 1l4 4-4 4"/></svg></a></div>
+  <ul class="nlist" data-render="news" data-limit="5"></ul>
+</div></section>
 
 <section class="join"><div class="wrap rv">
   <h2 class="headline" data-i18n="join.h">Measure with us.</h2>

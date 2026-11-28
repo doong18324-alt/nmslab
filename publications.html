@@ -254,9 +254,7 @@ html[lang="ja"] h1,html[lang="ja"] h2,html[lang="ja"] h3,html[lang="ja"] h4,html
 html:not([lang="en"]) .eyebrow,html:not([lang="en"]) .instr,html:not([lang="en"]) .theme .kw{text-transform:none;letter-spacing:.02em}
 
 /* logo */
-.mark .logo-full{height:40px;width:auto;display:block}
-.mark .logo-mark{height:32px;width:auto;display:none}
-@media(max-width:720px){.mark .logo-full{display:none}.mark .logo-mark{display:block}}
+.mark .logo-mark{height:34px;width:auto;display:block;flex:none}
 footer .foot-brand{flex-basis:100%;margin-bottom:6px}
 footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 </style>
@@ -266,8 +264,8 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
 <nav>
   <div class="navin">
     <a class="mark" href="index.html" aria-label="NMS Lab home">
-      <img class="logo-full" src="assets/img/logo-full.png" alt="NMS Lab, Novel Medical Science" width="150" height="40">
-      <img class="logo-mark" src="assets/img/logo-mark.png" alt="NMS Lab" width="39" height="32">
+      <img class="logo-mark" src="assets/img/logo-mark.png" alt="" width="33" height="34">
+      <b>NMS Lab</b><span>Novel Medical Science</span>
     </a>
     <div class="navright">
       <div class="links">
@@ -604,7 +602,7 @@ footer .foot-logo{height:44px;width:auto;display:block;opacity:.92}
   </section>
 
   <footer>
-    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-full.png" alt="NMS Lab, Novel Medical Science" width="165" height="44"></a>
+    <a class="foot-brand" href="index.html"><img class="foot-logo" src="assets/img/logo-mark.png" alt="NMS Lab" width="43" height="44"></a>
     <span data-i18n="foot.org">NMS Lab &middot; Novel Medical Science &middot; Gwangju Health University</span>
     <span><span data-i18n="foot.loc">Gwangju, Republic of Korea</span> &middot; <a href="https://orcid.org/0000-0001-6538-3872">0000-0001-6538-3872</a></span>
   </footer>

@@ -647,3 +647,63 @@ const PUBLICATIONS = [
   "doi": "https://doi.org/10.21184/jkeia.2020.10.14.7.539"
  }
 ];
+
+/* Funded projects. role: "pi" = principal investigator, "co" = participating researcher.
+   amount in KRW; leave amount out when it should not be shown. */
+const PROJECTS = {
+  grants: [
+    {
+      title: "Development of a Chronic Pain Phenotype Precision Intervention System (BPS-PPIS) Algorithm Using AI-based Multimodal Biosignal Fusion·Synthesis and Reinforcement Learning Matching",
+      funder: { en: "National Research Foundation of Korea", ko: "한국연구재단", ja: "韓国研究財団" },
+      program: { en: "Basic Research Program, 5 years", ko: "기본연구, 5개년", ja: "基本研究、5年間" },
+      role: "pi", amount: 205000000, period: "2026.09 – 2031.08", ongoing: true, flagship: true
+    },
+    {
+      title: "Development of Clinical Guidelines on the Pain Management Effects of Cognitive-Functional Therapy",
+      funder: { en: "Gwangju Health University", ko: "광주보건대학교", ja: "光州保健大学" },
+      role: "pi", amount: 1500000, period: "2025.03 – 2027.05", ongoing: true
+    },
+    {
+      title: "Development of a Wearable Sensor-based Interactive Training System for Cognitive Enhancement in the Elderly (Phase II)",
+      funder: { en: "National Research Foundation of Korea", ko: "한국연구재단", ja: "韓国研究財団" },
+      role: "co", amount: 53119000, period: "2022.03 – 2023.02"
+    },
+    {
+      title: "Development of a Wearable Sensor-based Interactive Training System for Cognitive Enhancement in the Elderly",
+      funder: { en: "National Research Foundation of Korea", ko: "한국연구재단", ja: "韓国研究財団" },
+      role: "co", amount: 48521000, period: "2021.06 – 2022.02"
+    },
+    {
+      title: "Development of a Customized Non-invasive Neuroregulation Technology Based on Brain Imaging for Neurorehabilitation",
+      funder: { en: "National Research Foundation of Korea", ko: "한국연구재단", ja: "韓国研究財団" },
+      role: "co", amount: 304200000, period: "2019.03 – 2020.02"
+    }
+  ],
+  services: [
+    {
+      title: { en: "Development of Service Quality Indicators for Home-visit Tailored Exercise in Gwangju Integrated Care", ko: "광주다움 통합돌봄 방문맞춤운동 서비스 품질평가지표 개발", ja: "光州型統合ケア訪問個別運動サービスの品質評価指標の開発" },
+      client: { en: "Gwangju Social Service Institute", ko: "광주사회서비스원", ja: "光州社会サービス院" },
+      kind: { en: "Research contract", ko: "연구용역", ja: "研究委託" },
+      role: "pi", period: "2026.11 –", ongoing: true,
+      scope: [
+        { en: "Quality indicators across structure, process and outcome, with an evaluation and consulting operation plan", ko: "구조·과정·결과 영역의 품질평가지표와 평가·컨설팅 운영방안", ja: "構造・過程・結果領域の品質評価指標と評価・コンサルティング運営方針" },
+        { en: "Pre/post assessment and per-session monitoring tools, with a path to a short form", ko: "사전·사후 평가와 회기별 모니터링 도구, 단축형 개발 기반", ja: "事前・事後評価と訪問ごとのモニタリング、短縮版開発の基盤" },
+        { en: "Five-stage life-space phenotype with stage-matched exercise programme and guide videos", ko: "생활공간 표현형 5단계와 단계별 맞춤운동 프로그램·안내영상", ja: "生活空間フェノタイプ5段階と段階別運動プログラム・案内動画" },
+        { en: "Web-based digital assessment platform for providers and administrators", ko: "제공인력·기관용 웹 기반 디지털 평가 플랫폼", ja: "提供者・機関向けウェブ評価プラットフォーム" }
+      ]
+    },
+    {
+      title: { en: "Evaluation Criteria for an AI 3D Motion Assessment Solution: Manual Lifting, Static Posture and Preventive Stretching", ko: "AI 3D 모션평가 솔루션 평가기준 개발: 중량물 들기, 정적 체형분석, 예방 스트레칭", ja: "AI 3Dモーション評価ソリューションの評価基準開発:重量物挙上、静的姿勢、予防ストレッチ" },
+      client: { en: "VISOL Inc.", ko: "(주)비솔", ja: "VISOL株式会社" },
+      kind: { en: "Industry consulting", ko: "산학 컨설팅", ja: "産学コンサルティング" },
+      role: "lead", amount: 6450000, period: "2026.10 –", ongoing: true,
+      partners: [{ en: "Sahmyook University", ko: "삼육대학교", ja: "三育大学校" }, { en: "Gwangju Health University", ko: "광주보건대학교", ja: "光州保健大学" }],
+      scope: [
+        { en: "Lifting assessment computing NIOSH, WAC, REBA and OWAS from a single capture", ko: "한 번의 들기 측정에서 NIOSH·WAC·REBA·OWAS 동시 산출", ja: "1回の挙上計測からNIOSH・WAC・REBA・OWASを同時算出" },
+        { en: "Static posture analysis criteria from whole-body keypoints, with traffic-light grading", ko: "전신 키포인트 기반 정적 체형분석 판정기준(3단계 신호등)", ja: "全身キーポイントに基づく静的姿勢分析の判定基準(3段階)" },
+        { en: "Motion assessment criteria for 24 preventive stretches and posture-matched recommendations", ko: "예방 스트레칭 24종 동작 평가기준과 체형 연계 추천", ja: "予防ストレッチ24種の動作評価基準と姿勢連動の推奨" },
+        { en: "Feedback wording, worker reports and manager dashboard design", ko: "피드백 문구, 근로자 리포트와 관리자 대시보드 설계", ja: "フィードバック文言、作業者レポートと管理者ダッシュボード設計" }
+      ]
+    }
+  ]
+};

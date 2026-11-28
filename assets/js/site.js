@@ -47,7 +47,7 @@
         <div class="cols">
           <div><a class="mark" href="index.html"><img src="assets/img/logo-lockup.png" alt="NMS Lab, Novel Medical Science"></a>
             <p>${esc(T(SITE.department))}<br>${esc(T(SITE.address))}</p></div>
-          <div><h4>${UI("foot.lab")}</h4><ul><li><a href="about.html">${UI("nav.about")}</a></li><li><a href="research.html">${UI("nav.research")}</a></li><li><a href="news.html">${UI("nav.news")}</a></li></ul></div>
+          <div><h4>${UI("foot.lab")}</h4><ul><li><a href="about.html">${UI("nav.about")}</a></li><li><a href="research.html">${UI("nav.research")}</a></li><li><a href="research.html#projects">${UI("nav.projects")}</a></li><li><a href="news.html">${UI("nav.news")}</a></li></ul></div>
           <div><h4>${UI("nav.people")}</h4><ul><li><a href="pi.html">${UI("nav.pi")}</a></li><li><a href="members.html">${UI("nav.members")}</a></li><li><a href="publications.html">${UI("nav.publications")}</a></li></ul></div>
           <div><h4>${UI("nav.contact")}</h4><ul><li><a href="mailto:${esc(SITE.email)}">${esc(SITE.email)}</a></li><li><a href="https://orcid.org/${SITE.orcid}" target="_blank" rel="noopener">ORCID ${SITE.orcid}</a></li><li><a href="schedule.html">${UI("foot.area")}</a></li></ul></div>
         </div>
@@ -87,6 +87,42 @@
           <div><h2 class="title">${esc(r.title)}</h2><p class="desc">${esc(T(r.text))}</p>
             <h3>${UI("research.key")}</h3><ul class="studies">${r.studies.map((s) => `<li><a href="${esc(s.doi)}" target="_blank" rel="noopener">${esc(s.title)}</a><span>${esc(s.journal)}, ${s.year}</span></li>`).join("")}</ul></div>
         </section>`).join("");
+    },
+    projects(el) {
+      const won = (n) => "₩" + n.toLocaleString("en-US");
+      const big = (n) => n >= 1e8 ? "₩" + (n / 1e8).toFixed(n % 1e8 ? 2 : 0).replace(/\.?0+$/, "") + "억" : "₩" + (n / 1e4).toLocaleString("en-US") + "만";
+      const fmt = (n) => LANG === "ko" ? big(n) : "₩" + (n >= 1e7 ? (n / 1e6).toFixed(1).replace(/\.0$/, "") + "M" : (n / 1e6).toFixed(2).replace(/0$/, "") + "M");
+      const live = (on) => on ? `<em class="live"><i></i>${UI("proj.progress")}</em>` : "";
+      const role = (r) => `<span class="role r-${r}">${UI("proj." + r)}</span>`;
+      const G = PROJECTS.grants;
+      const f = G.find((g) => g.flagship), rest = G.filter((g) => !g.flagship);
+      const flag = f ? `
+        <article class="pj-flag rv">
+          <div class="pj-top"><span class="pj-tag">${UI("proj.flag")}</span>${role(f.role)}${live(f.ongoing)}</div>
+          <h3>${esc(f.title)}</h3>
+          <div class="pj-flag-row">
+            <div><b>${fmt(f.amount)}</b><span>${UI("proj.amount")}, ${won(f.amount)}</span></div>
+            <div><b>${esc(f.period)}</b><span>${esc(T(f.program))}</span></div>
+            <div><b>NRF</b><span>${esc(T(f.funder))}</span></div>
+          </div>
+        </article>` : "";
+      const rows = rest.map((g) => `
+        <li class="pj-row rv">
+          <div class="pj-when">${esc(g.period)}${live(g.ongoing)}</div>
+          <div class="pj-main"><h4>${esc(g.title)}</h4><p>${esc(T(g.funder))}</p></div>
+          <div class="pj-side">${role(g.role)}<b>${won(g.amount)}</b></div>
+        </li>`).join("");
+      const svc = PROJECTS.services.map((s) => `
+        <article class="pj-svc rv">
+          <div class="pj-top"><span class="pj-tag">${esc(T(s.kind))}</span>${role(s.role)}${live(s.ongoing)}</div>
+          <h3>${esc(T(s.title))}</h3>
+          <dl class="pj-meta"><dt>${UI("proj.client")}</dt><dd>${esc(T(s.client))}</dd>
+            ${s.partners ? `<dt>${UI("proj.partners")}</dt><dd>${s.partners.map((x) => esc(T(x))).join(", ")}</dd>` : ""}
+            <dt>${UI("proj.period")}</dt><dd>${esc(s.period)}</dd>
+            ${s.amount ? `<dt>${UI("proj.amount")}</dt><dd>${won(s.amount)}</dd>` : ""}</dl>
+          <ul class="pj-scope">${s.scope.map((x) => `<li>${esc(T(x))}</li>`).join("")}</ul>
+        </article>`).join("");
+      el.innerHTML = `${flag}<h3 class="p-label">${UI("proj.grants")}</h3><ul class="pj-list">${rows}</ul><h3 class="p-label">${UI("proj.contracts")}</h3><div class="pj-svcs">${svc}</div>`;
     },
     pi(el) {
       el.innerHTML = `

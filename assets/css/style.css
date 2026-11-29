@@ -902,3 +902,12 @@ main { counter-reset: sec; }
 @media (max-width: 640px) { .tools { grid-template-columns: 1fr; } }
 .tool:last-child:nth-child(3n+2) { grid-column: span 2; }
 @media (max-width: 640px) { .tool:last-child:nth-child(3n+2) { grid-column: auto; } }
+
+/* hero: smaller, contained brain image that fades into the page */
+@media (min-width: 901px) {
+  .hero-img { top: 50%; right: max(-2vw, calc((100vw - 1640px) / 2)); bottom: auto; width: min(62vw, 1000px); height: auto; aspect-ratio: 3 / 2; transform: translateY(-47%); object-fit: contain; object-position: 50% 50%;
+    -webkit-mask-image: linear-gradient(180deg, #000 58%, transparent 96%); mask-image: linear-gradient(180deg, #000 58%, transparent 96%); }
+  .hero::before { content: ""; position: absolute; z-index: -3; pointer-events: none; top: 50%; right: max(-2vw, calc((100vw - 1640px) / 2)); width: min(62vw, 1000px); aspect-ratio: 3 / 2; transform: translateY(-56%);
+    background: radial-gradient(38% 42% at 50% 38%, rgba(255,122,24,.16), rgba(255,122,24,0) 70%); }
+  .hero::after { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 18%); }
+}

@@ -683,7 +683,8 @@ const PROJECTS = {
       title: "Development of a Chronic Pain Phenotype Precision Intervention System (BPS-PPIS) Algorithm Using AI-based Multimodal Biosignal Fusion·Synthesis and Reinforcement Learning Matching",
       funder: { en: "National Research Foundation of Korea", ko: "한국연구재단", ja: "韓国研究財団" },
       program: { en: "Basic Research Program, 5 years", ko: "기본연구, 5개년", ja: "基本研究、5年間" },
-      role: "pi", amount: 205000000, period: "2026.09 – 2031.08", ongoing: true, flagship: true
+      role: "pi", amount: 205000000, period: "2026.09 – 2031.08", ongoing: true, flagship: true,
+      site: "https://doong18324-alt.github.io/bps-ppis/"
     },
     {
       title: "Development of Clinical Guidelines on the Pain Management Effects of Cognitive-Functional Therapy",

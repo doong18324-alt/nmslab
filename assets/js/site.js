@@ -111,7 +111,7 @@
       const f = G.find((g) => g.flagship), rest = G.filter((g) => !g.flagship);
       const flag = f ? `
         <article class="pj-flag rv">
-          <div class="pj-top"><span class="pj-tag">${UI("proj.flag")}</span>${role(f.role)}${live(f.ongoing)}</div>
+          <div class="pj-top"><span class="pj-tag">${UI("proj.flag")}</span>${role(f.role)}${live(f.ongoing)}${f.site ? `<a class="pj-site" href="${esc(f.site)}" target="_blank" rel="noopener">${UI("proj.site")}<span aria-hidden="true">↗</span></a>` : ""}</div>
           <h3>${esc(f.title)}</h3>
           <div class="pj-flag-row">
             <div><b>${fmt(f.amount)}</b><span>${UI("proj.amount")}, ${won(f.amount)}</span></div>

@@ -911,3 +911,12 @@ main { counter-reset: sec; }
     background: radial-gradient(38% 42% at 50% 38%, rgba(255,122,24,.16), rgba(255,122,24,0) 70%); }
   .hero::after { background: linear-gradient(0deg, #000 0%, rgba(0,0,0,0) 18%); }
 }
+
+/* BPS-PPIS study site button */
+.pj-site { margin-left: auto; display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 999px;
+  font-size: 14px; font-weight: 700; color: #fff; background: linear-gradient(92deg, #FF8A2B, #FF5A1F);
+  box-shadow: 0 6px 24px rgba(255,106,40,.28); transition: transform .2s var(--ease), box-shadow .2s var(--ease); }
+.pj-site:hover { text-decoration: none; color: #fff; transform: translateY(-1px); box-shadow: 0 10px 30px rgba(255,106,40,.4); }
+.pj-site span { font-size: 15px; line-height: 1; }
+.spot .pj-site { margin-left: 0; }
+@media (max-width: 640px) { .pj-top .pj-site { margin-left: 0; } }

@@ -139,6 +139,7 @@
     "proj.asPI": { en: "as PI", ko: "책임 과제", ja: "責任課題" },
     "proj.total": { en: "Total grant funding", ko: "참여 과제 총 연구비", ja: "参加課題の総研究費" },
     "nav.projects": { en: "Projects", ko: "연구과제", ja: "研究課題" },
+    "proj.site": { en: "BPS-PPIS study site", ko: "BPS-PPIS 연구 사이트", ja: "BPS-PPIS 研究サイト" },
     "viewproject": { en: "View project", ko: "과제 보기", ja: "課題を見る" },
     "readarticle": { en: "Read article", ko: "기사 보기", ja: "記事を読む" },
     "allnews": { en: "All news", ko: "전체 소식", ja: "すべてのニュース" },

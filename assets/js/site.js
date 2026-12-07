@@ -111,7 +111,7 @@
       const f = G.find((g) => g.flagship), rest = G.filter((g) => !g.flagship);
       const flag = f ? `
         <article class="pj-flag rv">
-          <div class="pj-top"><span class="pj-tag">${UI("proj.flag")}</span>${role(f.role)}${live(f.ongoing)}${f.site ? `<a class="pj-site" href="${esc(f.site)}" target="_blank" rel="noopener">${UI("proj.site")}<span aria-hidden="true">↗</span></a>` : ""}</div>
+          <div class="pj-top"><span class="pj-tag">${UI("proj.flag")}</span>${role(f.role)}${live(f.ongoing)}${f.site ? `<a class="pj-site" href="${esc(f.site)}">${UI("proj.site")}<span aria-hidden="true">↗</span></a>` : ""}</div>
           <h3>${esc(f.title)}</h3>
           <div class="pj-flag-row">
             <div><b>${fmt(f.amount)}</b><span>${UI("proj.amount")}, ${won(f.amount)}</span></div>
@@ -214,4 +214,38 @@
     document.querySelectorAll(".rv").forEach((x) => io.observe(x));
   } else document.querySelectorAll(".rv").forEach((x) => x.classList.add("in"));
   const g = $(".gnav"); if (g) addEventListener("scroll", () => g.classList.toggle("scrolled", scrollY > 8), { passive: true });
+
+  /* password gate for the BPS-PPIS study site */
+  (() => {
+    const H = "03ac674216f3e15c761ee1a5e255f067953623c8b388b4459e13f978d7c846f4";
+    const sha = async (t) => [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(t)))].map((b) => b.toString(16).padStart(2, "0")).join("");
+    let dlg = null, target = "";
+    const build = () => {
+      dlg = document.createElement("div");
+      dlg.className = "pw-wrap"; dlg.hidden = true;
+      dlg.innerHTML = `<form class="pw-box" role="dialog" aria-modal="true" aria-labelledby="pw-h">
+        <h3 id="pw-h">${UI("pw.h")}</h3><p>${UI("pw.p")}</p>
+        <input type="password" inputmode="numeric" autocomplete="off" aria-label="${UI("pw.h")}">
+        <p class="pw-err" aria-live="polite"></p>
+        <div class="pw-act"><button type="button" class="pw-x">${UI("pw.cancel")}</button><button type="submit" class="pw-ok">${UI("pw.ok")}</button></div>
+      </form>`;
+      document.body.appendChild(dlg);
+      const f = dlg.querySelector("form"), inp = dlg.querySelector("input"), err = dlg.querySelector(".pw-err");
+      const close = () => { dlg.hidden = true; inp.value = ""; err.textContent = ""; };
+      dlg.querySelector(".pw-x").onclick = close;
+      dlg.addEventListener("click", (e) => { if (e.target === dlg) close(); });
+      addEventListener("keydown", (e) => { if (e.key === "Escape" && !dlg.hidden) close(); });
+      f.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (await sha(inp.value.trim()) === H) { close(); location.href = target; }
+        else { err.textContent = UI("pw.err"); inp.select(); }
+      });
+    };
+    document.addEventListener("click", (e) => {
+      const a = e.target.closest("a.pj-site"); if (!a) return;
+      e.preventDefault(); target = a.href;
+      if (!dlg) build();
+      dlg.hidden = false; setTimeout(() => dlg.querySelector("input").focus(), 30);
+    });
+  })();
 })();

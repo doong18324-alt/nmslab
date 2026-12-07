@@ -920,3 +920,16 @@ main { counter-reset: sec; }
 .pj-site span { font-size: 15px; line-height: 1; }
 .spot .pj-site { margin-left: 0; }
 @media (max-width: 640px) { .pj-top .pj-site { margin-left: 0; } }
+
+/* password dialog */
+.pw-wrap { position: fixed; inset: 0; z-index: 200; display: grid; place-items: center; padding: 16px; background: rgba(0,0,0,.6); backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+.pw-wrap[hidden] { display: none; }
+.pw-box { width: min(380px, 100%); background: #141416; border: 1px solid rgba(255,255,255,.1); border-radius: 22px; padding: 32px 28px 24px; box-shadow: 0 30px 80px rgba(0,0,0,.6); }
+.pw-box h3 { margin: 0; font-size: 22px; letter-spacing: -.02em; color: #F5F5F7; }
+.pw-box > p { margin: 8px 0 0; font-size: 14px; color: #8E8E93; }
+.pw-box input { width: 100%; margin-top: 20px; padding: 14px 16px; font-size: 18px; letter-spacing: .3em; border-radius: 12px; border: 1px solid rgba(255,255,255,.14); background: #0A0A0B; color: #F5F5F7; outline: none; }
+.pw-box input:focus { border-color: #FF7A18; box-shadow: 0 0 0 3px rgba(255,122,24,.25); }
+.pw-box .pw-err { min-height: 20px; margin: 8px 0 0; font-size: 13px; color: #FF6B5A; }
+.pw-act { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
+.pw-act button { font: inherit; font-size: 15px; font-weight: 600; padding: 10px 18px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(255,255,255,.16); background: transparent; color: #D2D2D7; }
+.pw-act .pw-ok { border: 0; color: #fff; background: linear-gradient(92deg, #FF8A2B, #FF5A1F); }
